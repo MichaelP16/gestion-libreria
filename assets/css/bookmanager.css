@@ -1,0 +1,70 @@
+/* BookManager dashboard · paleta tomada de la plantilla Moso Interior */
+:root {
+  --bm-primary: #ffd74f;
+  --bm-secondary: #f65129;
+  --bm-green: #00a05d;
+  --bm-dark: #36363e;
+  --bm-bg: #f9f9f9;
+  --bm-text: #717275;
+  --bm-border: #e9eaeb;
+  --bm-sidebar-w: 250px;
+}
+body {
+  font-family: 'League Spartan', system-ui, sans-serif;
+  background: var(--bm-bg);
+  color: var(--bm-text);
+}
+h1, h2, h3, h4, h5, h6 { color: var(--bm-dark); font-weight: 600; }
+
+.bm-wrapper { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.bm-sidebar {
+  width: var(--bm-sidebar-w);
+  background: var(--bm-dark);
+  padding: 1.5rem 1rem;
+  position: sticky; top: 0; height: 100vh;
+  flex-shrink: 0;
+}
+.bm-brand {
+  color: #fff; font-size: 1.5rem; font-weight: 700; text-decoration: none;
+  display: flex; align-items: center; gap: .5rem;
+}
+.bm-brand i { color: var(--bm-primary); }
+.bm-sidebar .nav-link {
+  color: #c9c9cf; border-radius: .5rem; padding: .7rem 1rem;
+  display: flex; align-items: center; gap: .75rem; font-weight: 500; margin-bottom: .25rem;
+}
+.bm-sidebar .nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.bm-sidebar .nav-link.active { background: var(--bm-primary); color: #000; }
+.bm-sidebar-foot { font-size: .8rem; color: #8d8d96; }
+
+/* Main */
+.bm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.bm-topbar {
+  background: #fff; border-bottom: 1px solid var(--bm-border);
+  padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem;
+}
+.bm-content { padding: 1.5rem; flex: 1; }
+.bm-footer { padding: 1rem 1.5rem; font-size: .85rem; text-align: center; border-top: 1px solid var(--bm-border); background: #fff; }
+
+/* Tarjetas y tablas */
+.card { border: 1px solid var(--bm-border); border-radius: .75rem; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+.card-header { background: #fff; border-bottom: 1px solid var(--bm-border); font-weight: 600; color: var(--bm-dark); }
+.table thead th { color: var(--bm-dark); border-bottom-width: 2px; white-space: nowrap; }
+.stat-card .stat-icon {
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 1.5rem;
+}
+.stat-card .stat-value { font-size: 2rem; font-weight: 700; color: var(--bm-dark); line-height: 1; }
+
+/* Botones */
+.btn-bm { background: var(--bm-green); color: #fff; border: 0; }
+.btn-bm:hover { background: #008a50; color: #fff; }
+.btn-warning { background: var(--bm-primary); border-color: var(--bm-primary); color: #000; }
+.btn-danger { background: var(--bm-secondary); border-color: var(--bm-secondary); }
+
+/* Móvil */
+@media (max-width: 991.98px) {
+  .bm-wrapper { flex-direction: column; }
+  .bm-sidebar { width: 100%; height: auto; position: static; }
+}
